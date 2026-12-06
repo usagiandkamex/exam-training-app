@@ -39,8 +39,8 @@ test('DP-300 distinguishes the guide revision and the general question-count ref
   assert.ok(dp300.usageReview)
   assert.ok(dp300.usageReview.notes.split(/\s+/).some((token) =>
     token === 'https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience'))
-  assert.equal(dp300.blueprint?.reviewedOn, '2026-10-31')
-  assert.equal(dp300.usageReview.reviewedOn, '2026-10-31')
+  assert.equal(dp300.blueprint?.reviewedOn, '2026-12-06')
+  assert.equal(dp300.usageReview.reviewedOn, '2026-12-06')
 })
 
 test('DP-300 questions have distinct prompts and choices, with both answer formats in every domain', () => {
