@@ -33,7 +33,7 @@ test('AI-200 preserves the current Japanese summary ranges and satisfies the off
 })
 
 test('AI-200 records the undated guide and conflicting official search result', () => {
-  assert.ok(ai200.description.includes('2026年10月31日'))
+  assert.ok(ai200.description.includes('2026年12月6日'))
   assert.ok(ai200.description.includes('Microsoft認定試験全般の目安'))
   assert.ok(ai200.description.includes('改訂日・適用日の明記はありません'))
   assert.ok(ai200.usageReview)
@@ -43,8 +43,9 @@ test('AI-200 records the undated guide and conflicting official search result', 
     assert.ok(ai200.description.includes(text), text)
     assert.ok(ai200.usageReview.notes.includes(text), text)
   }
-  assert.equal(ai200.blueprint?.reviewedOn, '2026-10-31')
-  assert.equal(ai200.usageReview.reviewedOn, '2026-10-31')
+  assert.ok(ai200.usageReview.notes.includes('https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-200'))
+  assert.equal(ai200.blueprint?.reviewedOn, '2026-12-06')
+  assert.equal(ai200.usageReview.reviewedOn, '2026-12-06')
 })
 
 test('AI-200 questions have distinct prompts and choices with both answer formats in every domain', () => {
